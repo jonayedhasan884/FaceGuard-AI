@@ -12,7 +12,11 @@ class Config:
 
     MODEL_CHECKPOINT_PATH = BASE_DIR / "models" / "best_efficientnet_b0.pth"
     DATABASE_PATH = APP_DIR / "database" / "faceguard.db"
-    TEMP_UPLOAD_DIR = BASE_DIR / "tmp" / "uploads"
+    TEMP_UPLOAD_DIR = (
+        Path("/tmp/faceguard/uploads")
+        if os.environ.get("VERCEL") == "1"
+        else BASE_DIR / "tmp" / "uploads"
+    )
 
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024
     ALLOWED_IMAGE_EXTENSIONS = frozenset({"jpg", "jpeg", "png", "webp"})
