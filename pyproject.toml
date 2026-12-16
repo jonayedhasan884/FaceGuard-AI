@@ -1,2 +1,29 @@
+[project]
+name = "faceguard-ai"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.0,<4.0",
+    "Flask-WTF>=1.2,<2.0",
+    "torch==2.11.0+cpu",
+    "torchvision==0.26.0+cpu",
+    "timm==1.0.30",
+    "opencv-python-headless>=4.8,<5.0",
+    "Pillow>=10.0,<12.0",
+    "numpy>=1.26,<3.0",
+    "psycopg[binary]>=3.2,<4.0",
+]
+
+# Configured below as a named package index.
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
 [tool.vercel]
 entrypoint = "wsgi:app"
