@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}About | FaceGuard AI{% endblock %}
+{% block page_label %}About{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Model information</p>
+        <h1>About the system</h1>
+    </div>
+</div>
+
+<section class="about-layout">
+    <article class="panel about-main">
+        <div class="about-intro">
+            <span class="about-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <div>
+                <p class="eyebrow">Face presentation attack detection</p>
+                <h2>EfficientNet-B0 classification</h2>
+                <p>FaceGuard AI uses a trained EfficientNet-B0 model to distinguish between a live presentation and a spoof presentation. OpenCV performs a separate face-detection step before classification.</p>
+            </div>
+        </div>
+
+        <div class="model-spec-grid">
+            <div>
+                <span>Architecture</span>
+                <strong>EfficientNet-B0</strong>
+            </div>
+            <div>
+                <span>Input</span>
+                <strong>224 × 224 RGB</strong>
+            </div>
+            <div>
+                <span>Classes</span>
+                <strong>Live and Spoof</strong>
+            </div>
+            <div>
+                <span>Detector</span>
+                <strong>OpenCV Haar cascade</strong>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h3>Preprocessing</h3>
+            <p>Images are converted to RGB, resized to 224 × 224 pixels and normalized with ImageNet mean values <code>[0.485, 0.456, 0.406]</code> and standard deviations <code>[0.229, 0.224, 0.225]</code>.</p>
+        </div>
+
+        <div class="about-section">
+            <h3>Class interpretation</h3>
+            <div class="class-grid">
+                <div class="class-item live-card">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <div><strong>Live</strong><span>Class 1</span></div>
+                </div>
+                <div class="class-item spoof-card">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <div><strong>Spoof</strong><span>Class 0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section limitation-section">
+            <h3>Known limitations</h3>
+            <ul>
+                <li>Haar detection may miss profile, low-light or heavily occluded faces.</li>
+                <li>PAD performance varies across spoof types, capture devices and environments.</li>
+                <li>A model prediction is not proof of identity or authorization.</li>
+                <li>Use this system only as part of a broader, independently evaluated security process.</li>
+            </ul>
+        </div>
+    </article>
+
+    <aside class="panel disclaimer-panel">
+        <span class="disclaimer-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+        <p class="eyebrow">Research disclaimer</p>
+        <h2>Academic demonstration</h2>
+        <p>FaceGuard AI is intended for research and educational evaluation. It should not be the sole mechanism for identity verification or physical security decisions.</p>
+    </aside>
+</section>
+{% endblock %}

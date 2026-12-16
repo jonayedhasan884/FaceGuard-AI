@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101412">
+    <title>Sign In | FaceGuard AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-brand-panel" aria-labelledby="brand-heading">
+            <div class="auth-brand-top">
+                <a class="auth-brand" href="/login" aria-label="FaceGuard AI login">
+                    <span class="auth-brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                    <span>FaceGuard-AI</span>
+                </a>
+            </div>
+
+            <div class="auth-brand-content">
+                <p class="auth-eyebrow">Intelligent face security</p>
+                <h1 id="brand-heading">Secure Your Digital Identity</h1>
+                <p class="auth-brand-copy">Advanced AI-powered face anti-spoofing technology designed to distinguish real faces from presentation attacks.</p>
+
+                <div class="face-visual" aria-label="Face scanning illustration">
+                    <div class="face-orbit orbit-one"></div>
+                    <div class="face-orbit orbit-two"></div>
+                    <div class="face-silhouette">
+                        <span class="face-eye eye-left"></span>
+                        <span class="face-eye eye-right"></span>
+                        <span class="face-mouth"></span>
+                    </div>
+                    <div class="scan-frame">
+                        <span class="corner corner-tl"></span>
+                        <span class="corner corner-tr"></span>
+                        <span class="corner corner-bl"></span>
+                        <span class="corner corner-br"></span>
+                        <span class="scan-line"></span>
+                    </div>
+                </div>
+
+                <div class="feature-row" aria-label="Platform features">
+                    <div><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>AI-Powered Detection</span></div>
+                    <div><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Real-Time Analysis</span></div>
+                    <div><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Secure Authentication</span></div>
+                </div>
+            </div>
+
+            <p class="auth-brand-footer">Intelligent Face Security</p>
+        </section>
+
+        <section class="auth-form-panel" aria-labelledby="login-heading">
+            <div class="auth-form-wrap">
+                <div class="auth-mobile-brand">
+                    <span class="auth-brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                    <strong>FaceGuard-AI</strong>
+                </div>
+
+                <header class="auth-form-header">
+                    <p class="auth-eyebrow">Secure sign in</p>
+                    <h2 id="login-heading">Welcome Back</h2>
+                    <p>Sign in to continue to FaceGuard-AI.</p>
+                </header>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="auth-messages" role="alert">
+                    {% for category, message in messages %}
+                    <div class="auth-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <form class="auth-form" action="{{ url_for('auth.login_post') }}{% if request.args.get('next') %}?next={{ request.args.get('next')|e }}{% endif %}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <label for="email">Email address</label>
+                    <div class="input-shell">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <input id="email" name="email" type="email" autocomplete="email" required value="{{ email or '' }}" placeholder="name@example.com">
+                    </div>
+
+                    <label for="password">Password</label>
+                    <div class="input-shell password-shell">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+                        <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="check-control" for="remember">
+                            <input id="remember" name="remember" type="checkbox">
+                            <span>Remember Me</span>
+                        </label>
+                        <span class="forgot-password" title="Password recovery is not currently available">Forgot password?</span>
+                    </div>
+
+                    <button class="auth-submit" type="submit">
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <p class="auth-switch">Don't have an account? <a href="{{ url_for('auth.register') }}">Create Account</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+</body>
+</html>

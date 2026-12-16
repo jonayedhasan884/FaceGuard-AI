@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FaceGuard AI{% endblock %}
+{% block page_label %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Overview</p>
+        <h1>Analysis dashboard</h1>
+    </div>
+</div>
+
+<section class="metric-grid" aria-label="Analysis metrics">
+    <article class="metric-card analysis-card">
+        <div class="metric-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+        <div>
+            <p>Total Analyses</p>
+            <strong>{{ total_analyses if total_analyses is defined and total_analyses is not none else "—" }}</strong>
+        </div>
+    </article>
+
+    <article class="metric-card live-card">
+        <div class="metric-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+        <div>
+            <p>Live Detected</p>
+            <strong>{{ live_detected if live_detected is defined and live_detected is not none else "—" }}</strong>
+        </div>
+    </article>
+
+    <article class="metric-card spoof-card">
+        <div class="metric-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+        <div>
+            <p>Spoof Detected</p>
+            <strong>{{ spoof_detected if spoof_detected is defined and spoof_detected is not none else "—" }}</strong>
+        </div>
+    </article>
+
+    <article class="metric-card activity-card">
+        <div class="metric-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></div>
+        <div>
+            <p>System Activity</p>
+            <strong>{{ system_activity if system_activity is defined and system_activity is not none else "—" }}</strong>
+        </div>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel activity-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Recent activity</p>
+                <h2>Prediction activity</h2>
+            </div>
+            <a class="text-link" href="/history">View history <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        {% if recent_predictions %}
+        <div class="activity-list">
+            {% for prediction in recent_predictions %}
+            <div class="activity-row">
+                <span class="activity-marker status-{{ prediction.predicted_label|lower }}" aria-hidden="true"></span>
+                <div>
+                    <strong>{{ prediction.predicted_label }}</strong>
+                    <span>{{ prediction.timestamp }}</span>
+                </div>
+                <span class="confidence-value">{{ "%.1f"|format(prediction.confidence * 100) }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state compact">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <h3>No recent activity</h3>
+            <p>Completed analyses will appear here.</p>
+        </div>
+        {% endif %}
+    </article>
+
+    <article class="panel distribution-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Distribution</p>
+                <h2>Prediction overview</h2>
+            </div>
+        </div>
+        <div class="distribution-empty">
+            <div class="distribution-ring" aria-hidden="true">
+                <span>—</span>
+            </div>
+            <div class="distribution-legend">
+                <span><i class="legend-dot live-dot"></i>Live</span>
+                <span><i class="legend-dot spoof-dot"></i>Spoof</span>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}History | FaceGuard AI{% endblock %}
+{% block page_label %}History{% endblock %}
+
+{% block content %}
+<div class="page-heading history-heading">
+    <div>
+        <p class="eyebrow">Records</p>
+        <h1>Prediction history</h1>
+    </div>
+</div>
+
+<section class="panel history-panel">
+    <div class="history-toolbar">
+        <label class="search-box" for="history-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="visually-hidden">Search history</span>
+            <input id="history-search" type="search" placeholder="Search history">
+        </label>
+        <label class="filter-box" for="history-filter">
+            <span class="visually-hidden">Filter prediction type</span>
+            <select id="history-filter">
+                <option value="all">All predictions</option>
+                <option value="Live">Live</option>
+                <option value="Spoof">Spoof</option>
+            </select>
+        </label>
+    </div>
+
+    {% if predictions %}
+    <div class="table-responsive">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th scope="col">Prediction</th>
+                    <th scope="col">Confidence</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Processing time</th>
+                    <th scope="col">Source</th>
+                    <th scope="col"><span class="visually-hidden">Details</span></th>
+                </tr>
+            </thead>
+            <tbody id="history-table-body">
+                {% for prediction in predictions %}
+                <tr data-result="{{ prediction.predicted_label }}">
+                    <td><span class="prediction-badge {{ prediction.predicted_label|lower }}">{{ prediction.predicted_label }}</span></td>
+                    <td>{{ "%.1f"|format(prediction.confidence * 100) }}%</td>
+                    <td>{{ prediction.timestamp }}</td>
+                    <td>{{ "%.1f"|format(prediction.processing_time_ms) }} ms</td>
+                    <td>{{ prediction.input_source|title }}</td>
+                    <td><button type="button" class="history-detail-button" data-prediction-id="{{ prediction.id }}">View</button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="history-pagination" aria-label="History pagination">
+        <button type="button" id="history-prev" class="secondary-button" disabled>Previous</button>
+        <span id="history-page-label">Page 1</span>
+        <button type="button" id="history-next" class="secondary-button" disabled>Next</button>
+    </div>
+    <aside class="history-detail-panel" id="history-detail-panel" hidden aria-live="polite"></aside>
+    {% else %}
+    <div class="empty-state history-empty">
+        <span class="empty-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+        <h2>No prediction history</h2>
+        <p>Completed analyses will appear here when they are available.</p>
+        <a class="btn-primary primary-button" href="/analysis">Start an analysis</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,261 @@
+:root {
+    --color-background: #101412;
+    --color-card: #19221E;
+    --color-text: #F1F5F2;
+    --color-primary: #10B981;
+    --color-analysis: #10B981;
+    --color-live: #C4A7FF;
+    --color-spoof: #FDBA74;
+    --color-activity: #FDA4AF;
+
+    --text-muted: rgba(241, 245, 242, 0.68);
+    --border-subtle: rgba(241, 245, 242, 0.12);
+    --border-strong: rgba(241, 245, 242, 0.18);
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.20);
+
+    --radius-card: 8px;
+    --radius-control: 6px;
+    --transition-fast: 160ms ease;
+
+    --font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+}
+
+main,
+.app-shell {
+    background: var(--color-background);
+}
+
+.card,
+.panel,
+.analysis-card,
+.live-card,
+.spoof-card,
+.activity-card,
+.table-container,
+.form-panel {
+    background: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.card,
+.panel,
+.table-container,
+.form-panel {
+    border-color: var(--border-subtle);
+}
+
+.analysis-card {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.34);
+}
+
+.live-card {
+    background: rgba(196, 167, 255, 0.08);
+    border-color: rgba(196, 167, 255, 0.34);
+}
+
+.spoof-card {
+    background: rgba(253, 186, 116, 0.08);
+    border-color: rgba(253, 186, 116, 0.34);
+}
+
+.activity-card {
+    background: rgba(253, 164, 175, 0.08);
+    border-color: rgba(253, 164, 175, 0.34);
+}
+
+.analysis-card .card-icon,
+.analysis-card .accent-text {
+    color: var(--color-analysis);
+}
+
+.live-card .card-icon,
+.live-card .accent-text {
+    color: var(--color-live);
+}
+
+.spoof-card .card-icon,
+.spoof-card .accent-text {
+    color: var(--color-spoof);
+}
+
+.activity-card .card-icon,
+.activity-card .accent-text {
+    color: var(--color-activity);
+}
+
+.text-muted,
+.subtext,
+.card-description {
+    color: var(--text-muted) !important;
+}
+
+.btn-primary,
+.btn-success,
+button.btn-primary,
+button.btn-success,
+.primary-button {
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: #101412;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+button.btn-primary:hover,
+button.btn-success:hover,
+.primary-button:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #101412;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18);
+    transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-success:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.38);
+    outline-offset: 2px;
+}
+
+.btn-secondary,
+.btn-outline-secondary,
+.secondary-button {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+}
+
+.navbar,
+.topbar,
+.sidebar,
+footer {
+    background: var(--color-background);
+    color: var(--color-text);
+    border-color: var(--border-subtle);
+}
+
+.navbar a,
+.navbar-brand,
+.topbar a,
+.sidebar a {
+    color: var(--color-text);
+}
+
+.navbar a:hover,
+.navbar a.active,
+.sidebar a:hover,
+.sidebar a.active {
+    color: var(--color-primary);
+}
+
+.table,
+.table thead th,
+.table tbody td {
+    color: var(--color-text);
+    background: var(--color-card);
+    border-color: var(--border-subtle);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(241, 245, 242, 0.025);
+}
+
+input,
+select,
+textarea,
+.form-control,
+.form-select {
+    background: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus,
+.form-select:focus {
+    background: var(--color-card);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.16);
+}
+
+.status-live,
+.badge-live {
+    color: var(--color-live);
+}
+
+.status-spoof,
+.badge-spoof {
+    color: var(--color-spoof);
+}
+
+.status-analysis,
+.badge-analysis,
+.status-ready,
+.badge-ready {
+    color: var(--color-analysis);
+}
+
+.status-activity,
+.badge-activity {
+    color: var(--color-activity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --radius-card: 8px;
+    }
+
+    .card,
+    .panel,
+    .analysis-card,
+    .live-card,
+    .spoof-card,
+    .activity-card,
+    .table-container,
+    .form-panel {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+}
