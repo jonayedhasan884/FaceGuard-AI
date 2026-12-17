@@ -44,6 +44,28 @@
         </div>
     </article>
 
+
+    <article class="panel camera-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Live camera</p>
+                <h2>Camera face detection</h2>
+            </div>
+        </div>
+
+        <video id="camera-video" autoplay playsinline muted
+               style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;background:#111;"></video>
+        <canvas id="camera-canvas" hidden></canvas>
+
+        <p id="camera-message" role="status">Start your camera to detect a face.</p>
+
+        <div class="upload-actions">
+            <button class="btn-primary primary-button" type="button" id="start-camera">Start Camera</button>
+            <button class="btn-primary primary-button" type="button" id="capture-camera" disabled>Capture & Analyze</button>
+            <button class="btn-secondary secondary-button" type="button" id="stop-camera" disabled>Stop Camera</button>
+        </div>
+    </article>
+
     <aside class="panel result-panel" aria-live="polite">
         <div class="panel-heading">
             <div>
@@ -82,4 +104,8 @@
         </div>
     </aside>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}" defer></script>
 {% endblock %}
