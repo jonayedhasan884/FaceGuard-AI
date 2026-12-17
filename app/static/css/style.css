@@ -1054,3 +1054,54 @@ p {
         width: 100%;
     }
 }
+
+/* FaceGuard camera - responsive layout */
+#camera-video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #111;
+}
+
+#camera-canvas {
+    display: none;
+}
+
+#camera-message {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#start-camera,
+#capture-camera,
+#stop-camera {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    #camera-video {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+
+    #start-camera,
+    #capture-camera,
+    #stop-camera {
+        width: 100%;
+        min-height: 48px;
+        margin: 5px 0;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #camera-video {
+        aspect-ratio: 3 / 4;
+    }
+}
