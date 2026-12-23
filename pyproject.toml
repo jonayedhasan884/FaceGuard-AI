@@ -13,7 +13,7 @@ dependencies = [
     "numpy>=1.26,<3.0",
     "psycopg[binary]>=3.2,<4.0",
     "insightface==1.0.1",
-"onnxruntime==1.32.0",
+    "onnxruntime==1.32.0",
 ]
 
 # Configured below as a named package index.

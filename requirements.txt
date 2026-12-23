@@ -9,7 +9,7 @@ torchvision==0.26.0+cpu; platform_system == "Linux"
 torchvision==0.26.0; platform_system == "Darwin"
 timm==1.0.30
 
-opencv-python==4.11.0.86
+opencv-python-headless==4.11.0.86
 Pillow>=10.0,<12.0
 numpy>=1.26,<3.0
 
