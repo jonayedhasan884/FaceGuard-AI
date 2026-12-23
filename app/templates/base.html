@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101412">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}FaceGuard AI{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +36,10 @@
                 <a href="/analysis" class="nav-item{% if active_page == 'analysis' %} active{% endif %}" aria-current="{% if active_page == 'analysis' %}page{% else %}false{% endif %}">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     <span>Analysis</span>
+                </a>
+                <a href="/face-verification" class="nav-item{% if active_page == 'face-verification' %} active{% endif %}" aria-current="{% if active_page == 'face-verification' %}page{% else %}false{% endif %}">
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                    <span>Face Verification</span>
                 </a>
                 <a href="/history" class="nav-item{% if active_page == 'history' %} active{% endif %}" aria-current="{% if active_page == 'history' %}page{% else %}false{% endif %}">
                     <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>

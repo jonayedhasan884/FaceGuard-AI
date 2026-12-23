@@ -11,6 +11,7 @@ from flask_wtf.csrf import CSRFProtect
 from app.database.database_factory import create_database_service
 from app.routes.api_routes import api_blueprint
 from app.services.face_detection_service import HaarFaceDetector
+from app.services.face_verification_service import FaceVerificationService
 from app.services.model_service import EfficientNetPadModel, ModelLoadingError
 from config import Config, ProductionConfig
 
@@ -48,6 +49,9 @@ def create_app(config_object: type[Config] | None = None) -> Flask:
     app.extensions["pad_model"] = model
     app.extensions["model_error"] = model_error
     app.extensions["face_detector"] = HaarFaceDetector()
+    app.extensions["face_verification_service"] = FaceVerificationService(
+        threshold=float(app.config.get("FACE_VERIFICATION_THRESHOLD", 0.50))
+    )
 
     CSRFProtect(app)
 

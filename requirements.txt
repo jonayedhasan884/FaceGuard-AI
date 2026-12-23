@@ -3,12 +3,17 @@
 Flask>=3.0,<4.0
 Flask-WTF>=1.2,<2.0
 
-torch==2.11.0+cpu
-torchvision==0.26.0+cpu
+torch==2.11.0+cpu; platform_system == "Linux"
+torch==2.11.0; platform_system == "Darwin"
+torchvision==0.26.0+cpu; platform_system == "Linux"
+torchvision==0.26.0; platform_system == "Darwin"
 timm==1.0.30
 
-opencv-python-headless>=4.8,<5.0
+opencv-python==4.11.0.86
 Pillow>=10.0,<12.0
 numpy>=1.26,<3.0
 
 psycopg[binary]>=3.2,<4.0
+
+insightface==1.0.1
+onnxruntime==1.32.0

@@ -34,6 +34,21 @@
             <strong>{{ spoof_detected if spoof_detected is defined and spoof_detected is not none else "—" }}</strong>
         </div>
     </article>
+        <article class="metric-card live-card">
+        <div class="metric-icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
+        <div>
+            <p>Face Verified</p>
+            <strong>{{ face_verified }}</strong>
+        </div>
+    </article>
+
+    <article class="metric-card spoof-card">
+        <div class="metric-icon"><i class="fa-solid fa-user-xmark" aria-hidden="true"></i></div>
+        <div>
+            <p>Not Verified</p>
+            <strong>{{ face_not_verified }}</strong>
+        </div>
+    </article>
 
     <article class="metric-card activity-card">
         <div class="metric-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></div>

@@ -34,3 +34,10 @@ app/static/uploads/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Additional local virtual environments
+.venv*/
+
+# Local backup files
+*.bak
+requirements.backup.txt

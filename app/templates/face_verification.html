@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Face Verification | FaceGuard-AI{% endblock %}
+{% block page_label %}Face Verification{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3"
+     id="face-verification-root"
+     data-user-name="{{ session.get('user_name', 'User') }}">
+    <h2 class="fw-bold">Face Verification</h2>
+    <p class="text-muted">Register your face once, then verify your identity using your camera.</p>
+
+    <div class="alert alert-info" id="enrollment-status">Checking registration status...</div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4 text-center">
+            <h5 class="fw-bold mb-3">Camera</h5>
+            <video id="face-camera" autoplay playsinline muted
+                   style="width:100%;max-width:520px;background:#111;border-radius:12px;"></video>
+            <canvas id="face-canvas" hidden></canvas>
+            <div class="mt-3 d-flex flex-wrap justify-content-center gap-2">
+                <button class="btn btn-primary" id="start-camera" type="button">Start Camera</button>
+                <button class="btn btn-outline-secondary" id="stop-camera" type="button" disabled>Stop Camera</button>
+            </div>
+            <div id="camera-message" class="mt-3" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+    <!-- Face Enrollment Section -->
+    <div class="col-lg-6" id="enrollment-section">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold">1. Enroll Your Face</h5>
+                <p class="text-muted small">
+                    Capture your face to register it with your account.
+                    Only the facial embedding is stored.
+                </p>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="face-consent">
+                    <label class="form-check-label small" for="face-consent">
+                        I consent to storing my facial embedding for identity verification.
+                    </label>
+                </div>
+
+                <button class="btn btn-primary w-100" id="enroll-button" type="button">
+                    Capture & Enroll
+                </button>
+
+                <div id="enroll-message" class="mt-3" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Face Verification Section -->
+    <div class="col-lg-6" id="verification-section">
+        <div class="card shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold">2. Verify Your Identity</h5>
+                <p class="text-muted small">
+                    The system checks anti-spoofing first, then compares
+                    your face with your registered embedding.
+                </p>
+
+                <button class="btn btn-success w-100" id="verify-button" type="button">
+                    Capture & Verify
+                </button>
+
+                <div id="verify-message" class="mt-3" aria-live="polite"></div>
+                <div id="verify-result" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Recent Verification History</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>Result</th><th>Similarity</th><th>Reason</th><th>Date</th></tr></thead>
+                    <tbody id="verification-history">
+                        <tr><td colspan="4" class="text-muted text-center">Loading history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/face_verification.js') }}" defer></script>
+{% endblock %}

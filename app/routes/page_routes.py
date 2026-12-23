@@ -21,15 +21,16 @@ def root():
 @login_required
 def dashboard():
     database = current_app.extensions["database"]
+    user_id = int(session["user_id"])
+
+    stats = database.get_dashboard_stats(user_id)
+    face_enrolled = database.get_face_embedding(user_id) is not None
+
     history = database.list_predictions(
         page=1,
-        per_page=100,
-        user_id=int(session["user_id"]),
+        per_page=5,
+        user_id=user_id,
     )
-    items = history["items"]
-
-    live_detected = sum(1 for item in items if item["predicted_class"] == 1)
-    spoof_detected = sum(1 for item in items if item["predicted_class"] == 0)
 
     model_ready = current_app.extensions.get("pad_model") is not None
     detector_ready = current_app.extensions.get("face_detector") is not None
@@ -37,11 +38,16 @@ def dashboard():
     return render_template(
         "dashboard.html",
         active_page="dashboard",
-        total_analyses=history["total"] if history["total"] else None,
-        live_detected=live_detected if history["total"] else None,
-        spoof_detected=spoof_detected if history["total"] else None,
-        system_activity="Operational" if model_ready and detector_ready else "Degraded",
-        recent_predictions=items[:5],
+        total_analyses=stats["total_analyses"],
+        live_detected=stats["live_detected"],
+        spoof_detected=stats["spoof_detected"],
+        face_verified=stats["face_verified"],
+        face_not_verified=stats["face_not_verified"],
+        face_enrolled=face_enrolled,
+        system_activity=(
+            "Operational" if model_ready and detector_ready else "Degraded"
+        ),
+        recent_predictions=history["items"],
     )
 
 
@@ -49,6 +55,21 @@ def dashboard():
 @login_required
 def analysis():
     return render_template("analysis.html", active_page="analysis")
+
+
+@page_blueprint.get("/face-verification")
+@login_required
+def face_verification():
+    database = current_app.extensions["database"]
+    user_id = int(session["user_id"])
+
+    face_enrolled = database.get_face_embedding(user_id) is not None
+
+    return render_template(
+        "face_verification.html",
+        active_page="face-verification",
+        face_enrolled=face_enrolled,
+    )
 
 
 @page_blueprint.get("/history")
@@ -60,6 +81,7 @@ def history_page():
         per_page=100,
         user_id=int(session["user_id"]),
     )
+
     return render_template(
         "history.html",
         active_page="history",

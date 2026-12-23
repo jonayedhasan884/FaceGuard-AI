@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -57,12 +58,170 @@ class DatabaseService:
                 )
                 """
             )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS face_embeddings (
+                    user_id INTEGER PRIMARY KEY,
+                    embedding_json TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS face_verification_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    result TEXT NOT NULL CHECK (result IN ('Verified', 'Not Verified')),
+                    similarity REAL,
+                    reason TEXT,
+                    timestamp TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                )
+                """
+            )
+            connection.execute(
+                "CREATE INDEX IF NOT EXISTS idx_face_verification_user "
+                "ON face_verification_history(user_id, id)"
+            )
+
             prediction_columns = {
                 row[1]
                 for row in connection.execute("PRAGMA table_info(predictions)").fetchall()
             }
             if "user_id" not in prediction_columns:
                 connection.execute("ALTER TABLE predictions ADD COLUMN user_id INTEGER")
+
+    def save_face_embedding(self, user_id: int, embedding: list[float]) -> None:
+        if len(embedding) != 512:
+            raise ValueError("ArcFace embedding must contain 512 values.")
+
+        timestamp = datetime.now(timezone.utc).isoformat()
+        embedding_json = json.dumps([float(value) for value in embedding])
+
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT INTO face_embeddings (user_id, embedding_json, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    embedding_json = excluded.embedding_json,
+                    updated_at = excluded.updated_at
+                """,
+                (user_id, embedding_json, timestamp),
+            )
+
+    def get_face_embedding(self, user_id: int) -> list[float] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT embedding_json FROM face_embeddings WHERE user_id = ?",
+                (user_id,),
+            ).fetchone()
+
+        if not row:
+            return None
+
+        embedding = json.loads(row["embedding_json"])
+        if len(embedding) != 512:
+            raise ValueError("Stored face embedding has an invalid dimension.")
+
+        return [float(value) for value in embedding]
+
+    def insert_face_verification(
+        self,
+        user_id: int,
+        result: str,
+        similarity: float | None = None,
+        reason: str | None = None,
+    ) -> int:
+        if result not in ("Verified", "Not Verified"):
+            raise ValueError("Invalid face verification result.")
+
+        timestamp = datetime.now(timezone.utc).isoformat()
+
+        with self._connect() as connection:
+            cursor = connection.execute(
+                """
+                INSERT INTO face_verification_history
+                    (user_id, result, similarity, reason, timestamp)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (user_id, result, similarity, reason, timestamp),
+            )
+            return int(cursor.lastrowid)
+
+    def list_face_verifications(
+        self,
+        user_id: int,
+        page: int = 1,
+        per_page: int = 20,
+    ) -> dict[str, Any]:
+        page = max(page, 1)
+        per_page = min(max(per_page, 1), 100)
+        offset = (page - 1) * per_page
+
+        with self._connect() as connection:
+            total = int(
+                connection.execute(
+                    "SELECT COUNT(*) FROM face_verification_history WHERE user_id = ?",
+                    (user_id,),
+                ).fetchone()[0]
+            )
+            rows = connection.execute(
+                """
+                SELECT id, result, similarity, reason, timestamp
+                FROM face_verification_history
+                WHERE user_id = ?
+                ORDER BY id DESC
+                LIMIT ? OFFSET ?
+                """,
+                (user_id, per_page, offset),
+            ).fetchall()
+
+        return {
+            "items": [dict(row) for row in rows],
+            "page": page,
+            "per_page": per_page,
+            "total": total,
+            "pages": (total + per_page - 1) // per_page if total else 0,
+        }
+
+
+
+    def get_dashboard_stats(self, user_id: int) -> dict[str, int]:
+        with self._connect() as connection:
+            prediction_stats = connection.execute(
+                """
+                SELECT
+                    COUNT(*) AS total_analyses,
+                    SUM(CASE WHEN predicted_class = 1 THEN 1 ELSE 0 END) AS live_detected,
+                    SUM(CASE WHEN predicted_class = 0 THEN 1 ELSE 0 END) AS spoof_detected
+                FROM predictions
+                WHERE user_id = ?
+                """,
+                (user_id,),
+            ).fetchone()
+
+            verification_stats = connection.execute(
+                """
+                SELECT
+                    SUM(CASE WHEN result = 'Verified' THEN 1 ELSE 0 END) AS face_verified,
+                    SUM(CASE WHEN result = 'Not Verified' THEN 1 ELSE 0 END) AS face_not_verified
+                FROM face_verification_history
+                WHERE user_id = ?
+                """,
+                (user_id,),
+            ).fetchone()
+
+        return {
+            "total_analyses": prediction_stats["total_analyses"] or 0,
+            "live_detected": prediction_stats["live_detected"] or 0,
+            "spoof_detected": prediction_stats["spoof_detected"] or 0,
+            "face_verified": verification_stats["face_verified"] or 0,
+            "face_not_verified": verification_stats["face_not_verified"] or 0,
+        }
+
 
     def create_user(self, full_name: str, email: str, password_hash: str) -> int:
         timestamp = datetime.now(timezone.utc).isoformat()

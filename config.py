@@ -23,6 +23,7 @@ class Config:
     ALLOWED_IMAGE_MIME_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
     UPLOAD_RETENTION_MINUTES = int(os.environ.get("UPLOAD_RETENTION_MINUTES", "60"))
     DATABASE_URL = os.environ.get("DATABASE_URL")
+    FACE_VERIFICATION_THRESHOLD = float(os.environ.get("FACE_VERIFICATION_THRESHOLD", "0.50"))
 
     TEMP_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
