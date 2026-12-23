@@ -11,10 +11,9 @@ page_blueprint = Blueprint("pages", __name__)
 
 
 @page_blueprint.get("/")
-@login_required
 def root():
     from flask import redirect, url_for
-    return redirect(url_for("pages.dashboard"))
+    return redirect(url_for("auth.login"))
 
 
 @page_blueprint.get("/dashboard")
@@ -22,7 +21,6 @@ def root():
 def dashboard():
     database = current_app.extensions["database"]
     user_id = int(session["user_id"])
-
     stats = database.get_dashboard_stats(user_id)
     face_enrolled = database.get_face_embedding(user_id) is not None
 
